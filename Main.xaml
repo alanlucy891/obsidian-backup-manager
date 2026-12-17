@@ -1,0 +1,44 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="笔记备份管理" Width="490" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="#F4F5FA" Foreground="#24233A" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="36"/><Setter Property="Padding" Value="14,0"/><Setter Property="Background" Value="#EDE9FF"/><Setter Property="Foreground" Value="#5433B0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="8"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".78"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="14"/><Setter Property="Padding" Value="20,18"/><Setter Property="Margin" Value="0,0,0,14"/></Style>
+  <Style x:Key="sub" TargetType="TextBlock"><Setter Property="Foreground" Value="#676980"/><Setter Property="FontSize" Value="13"/></Style>
+ </Window.Resources>
+ <StackPanel Margin="23,24,23,18">
+  <DockPanel Margin="0,0,0,20">
+   <Border Background="#633ED3" Width="48" Height="48" CornerRadius="14" Margin="0,0,13,0"><Path Fill="White" Data="M 9,30 L 17,13 31,7 39,24 32,39 18,41 Z M 18,39 L 22,23 31,9 28,25 Z" /></Border>
+   <StackPanel><TextBlock Text="笔记备份管理" FontSize="21" FontWeight="Bold"/><TextBlock Text="Obsidian   /   alanlucy891/learning-notes" Style="{StaticResource sub}" Margin="0,3,0,0"/></StackPanel>
+  </DockPanel>
+  <Border Style="{StaticResource card}"><StackPanel>
+   <DockPanel>
+    <Button Name="Run" DockPanel.Dock="Right" Content="立即备份" Background="#633ED3" Foreground="White" Width="100" Height="40"/>
+    <StackPanel><TextBlock Name="State" FontSize="18" FontWeight="Bold" Text="正在读取任务"/><TextBlock Name="Detail" Style="{StaticResource sub}" TextWrapping="Wrap" Margin="0,5,8,0"/></StackPanel>
+   </DockPanel>
+   <Border Height="1" Background="#EDEEF4" Margin="0,18"/>
+   <UniformGrid Columns="2"><StackPanel><TextBlock Text="上次运行" Style="{StaticResource sub}"/><TextBlock Name="Last" FontSize="15" Margin="0,6,0,0"/></StackPanel><StackPanel><TextBlock Text="下次运行" Style="{StaticResource sub}"/><TextBlock Name="Next" FontSize="15" Margin="0,6,0,0"/></StackPanel></UniformGrid>
+  </StackPanel></Border>
+  <Border Style="{StaticResource card}"><StackPanel>
+   <DockPanel>
+    <Button Name="Switch" DockPanel.Dock="Right" Width="52" Height="28" ToolTip="点击立即切换自动备份" AutomationProperties.Name="切换自动备份">
+     <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="14"><Ellipse Fill="White" Margin="4" Width="20" Height="20" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border></ControlTemplate></Button.Template>
+    </Button>
+    <TextBlock FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Text="自动备份"/><TextBlock Name="Mode" Margin="10,0,0,0" VerticalAlignment="Center" Style="{StaticResource sub}"/>
+   </DockPanel>
+   <DockPanel Margin="0,20,0,0">
+    <TextBlock Text="备份间隔" VerticalAlignment="Center" Width="85"/>
+    <Button Name="Save" Content="保存间隔" DockPanel.Dock="Right" Width="100"/>
+    <TextBlock Text="分钟" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="9,0,18,0"/>
+    <ComboBox Name="Minutes" IsEditable="True" IsTextSearchEnabled="False" VerticalContentAlignment="Center" Padding="8,2" FontSize="15"/>
+   </DockPanel>
+   <TextBlock Name="Hint" Margin="0,12,0,0" Style="{StaticResource sub}" TextWrapping="Wrap"/>
+  </StackPanel></Border>
+  <UniformGrid Columns="3"><Button Name="Local" Content="笔记文件夹" Margin="0,0,6,0"/><Button Name="Remote" Content="GitHub 仓库" Margin="3,0"/><Button Name="Log" Content="最近日志" Margin="6,0,0,0"/></UniformGrid>
+  <TextBlock Text="仅备份 Markdown 笔记。关闭窗口不影响定时任务。" HorizontalAlignment="Center" Style="{StaticResource sub}" Margin="0,18,0,0"/>
+ </StackPanel>
+</Window>
